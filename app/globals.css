@@ -1,26 +1,205 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   TOKOPT — GLOBAL DESIGN SYSTEM
+   ========================================= */
+
+/* LIGHT THEME */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #f7f9f8;
+  --foreground: #171c1a;
+
+  --card: #ffffff;
+  --panel: #ffffff;
+
+  --muted: #737d78;
+  --border: #e5eae7;
+  --hover: #f0f5f2;
+
+  --input-bg: #ffffff;
+  --input-border: #dce3df;
+
+  --accent: #18B68A;
+  --accent-hover: #129B74;
+  --accent-soft: #e8f8f2;
+
+  --success: #159b70;
+  --danger: #dc5252;
+  --warning: #d99b36;
+
+  --shadow: 0 4px 16px rgba(20, 40, 30, 0.05);
+  --modal-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+
+  --radius: 12px;
 }
 
+/* DARK THEME */
+.dark {
+  color-scheme: dark;
+
+  --background: #101411;
+  --foreground: #f1f5f2;
+
+  --card: #171d1a;
+  --panel: #171d1a;
+
+  --muted: #929d96;
+  --border: #29332d;
+  --hover: #202923;
+
+  --input-bg: #111713;
+  --input-border: #3a4640;
+
+  --accent: #18B68A;
+  --accent-hover: #129B74;
+  --accent-soft: #153b30;
+
+  --success: #35c996;
+  --danger: #f16b6b;
+  --warning: #eab45c;
+
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --modal-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+  --radius: 12px;
+}
+
+/* TAILWIND THEME MAPPING */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   GLOBAL RESET
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
+  margin: 0;
+
   background: var(--background);
   color: var(--foreground);
+
   font-family: Arial, Helvetica, sans-serif;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* =========================================
+   SHARED COMPONENT STYLES
+   ========================================= */
+
+/* Cards */
+.tokopt-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Inputs */
+.tokopt-input {
+  width: 100%;
+  background: var(--input-bg);
+  color: var(--foreground);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.tokopt-input:focus {
+  border-color: var(--accent);
+}
+
+/* Buttons */
+.tokopt-button {
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.tokopt-button:hover {
+  background: var(--accent-hover);
+}
+
+/* =========================================
+   MODALS & POPUPS
+   ========================================= */
+
+.tokopt-modal {
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--modal-shadow);
+}
+
+.tokopt-overlay {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+/* =========================================
+   SCROLLBARS
+   ========================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================================
+   SELECTION
+   ========================================= */
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--foreground);
+}
+
+/* =========================================
+   RESPONSIVE HELPERS
+   ========================================= */
+
+@media (max-width: 640px) {
+  .tokopt-modal {
+    border-radius: 12px;
+  }
 }
